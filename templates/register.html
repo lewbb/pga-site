@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Cadastro - PGA</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+        h1 {
+            color: #007bff;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 15px;
+            border: 1.5px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        p.error {
+            color: #b00020;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        p.login-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        p.login-link a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        p.login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cadastro</h1>
+
+        {% if erro %}
+        <p class="error">{{ erro }}</p>
+        {% endif %}
+
+        <form method="POST">
+            <input type="text" name="usuario" placeholder="Usuário" required />
+            <input type="password" name="senha" placeholder="Senha" required />
+            <input type="password" name="confirm_senha" placeholder="Confirmar Senha" required />
+            <button type="submit">Registrar</button>
+        </form>
+
+        <p class="login-link">
+            Já tem conta? <a href="{{ url_for('login') }}">Faça login aqui</a>
+        </p>
+    </div>
+</body>
+</html>
+

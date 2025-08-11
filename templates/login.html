@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login - PGA</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0; padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #f0f2f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      width: 900px;
+      height: 500px;
+      background-color: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .left-panel {
+      flex: 1;
+      background: url("{{ url_for('static', filename='img/fundo_login.jpg') }}") no-repeat center;
+      background-size: cover;
+    }
+
+    .right-panel {
+      flex: 1;
+      padding: 40px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .right-panel h2 {
+      color: #333;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 40px 12px 12px;
+      border: 1.5px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .form-group i {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      color: #aaa;
+    }
+
+    .error-msg {
+      background-color: #f8d7da;
+      color: #842029;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .cadastro-link {
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .cadastro-link a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    .cadastro-link a:hover {
+      color: #0056b3;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel"></div>
+
+    <div class="right-panel">
+      <h2>Login</h2>
+
+      {% if erro %}
+        <div class="error-msg">{{ erro }}</div>
+      {% endif %}
+
+      <form method="POST" action="{{ url_for('login') }}">
+        <div class="form-group">
+          <input type="text" name="usuario" placeholder="Usuário" required>
+          <i class="fas fa-user"></i>
+        </div>
+
+        <div class="form-group">
+          <input type="password" name="senha" placeholder="Senha" required>
+          <i class="fas fa-lock"></i>
+        </div>
+
+        <button type="submit">Entrar</button>
+
+        <div class="cadastro-link">
+          <a href="{{ url_for('cadastro') }}">Cadastre-se</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
